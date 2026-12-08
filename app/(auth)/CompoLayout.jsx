@@ -16,7 +16,9 @@ axios.defaults.withCredentials = true
   const dispatch = useDispatch()
 const verifyClient = async()=>{
   try {
-    const response = await axios.get(`${base_url}/client/auth/verify`)
+    const response = await axios.get(`${base_url}/client/auth/verify`,{
+      withCredentials:true
+    })
     const data = await response.data;
   
     if(data.success){
