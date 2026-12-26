@@ -8,7 +8,8 @@ import axios from 'axios'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import {  useDispatch } from 'react-redux'
-axios.defaults.withCredentials = true
+
+  axios.defaults.withCredentials = true
  export const CompoLayout = ({ children }) => { 
    const route =useRouter()
   const [loading,setLoading] =useState(true)
@@ -34,7 +35,9 @@ const verifyClient = async()=>{
   }
 }
 
-useEffect(()=>{verifyClient()},[ ])
+useEffect(()=>{
+  verifyClient()
+    },[ ])
 
 
 

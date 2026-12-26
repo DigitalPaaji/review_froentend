@@ -56,11 +56,14 @@ const Page = () => {
     allReviews.filter((review) => review.rating === rating).length;
 
   const formatDate = (date) =>
-    new Date(date).toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
+  new Date(date).toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
 
   const StarRating = ({ rating }) => (
     <div className="flex items-center gap-0.5">
@@ -237,10 +240,10 @@ const Page = () => {
       <div className="flex gap-3 items-center">
       <div className="flex min-w-0 items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-lg font-bold text-indigo-600">
-          {review?.user?.name?.charAt(0)?.toUpperCase() || "U"}
+         R
         </div>
 
-        <div className="min-w-0">
+        {/* <div className="min-w-0">
           <p className="text-sm font-bold text-gray-800">
             {review?.user?.name || "Anonymous"}
           </p>
@@ -251,24 +254,24 @@ const Page = () => {
 
          
           
-        </div>
+        </div> */}
       </div>
 <div>
 
-<div className=" flex items-center gap-2 text-xs text-gray-500">
+{/* <div className=" flex items-center gap-2 text-xs text-gray-500">
             <FiMail size={13} className="shrink-0 text-indigo-500" />
             <span className="truncate">
               {review?.user?.email || "No email available"}
             </span>
-          </div>
+          </div> */}
 
         
-          <div className="mt-1 flex items-center gap-2 text-xs text-gray-500">
+          {/* <div className="mt-1 flex items-center gap-2 text-xs text-gray-500">
             <FiPhone size={13} className="shrink-0 text-indigo-500" />
             <span>
               {review?.user?.phonenumber || "No phone available"}
             </span>
-          </div>
+          </div> */}
   </div>
 </div>
       <span className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-600">
@@ -292,7 +295,7 @@ const Page = () => {
     {/* Footer */}
     <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
       <span className="text-xs text-gray-400">
-        {formatDate(review.time)}
+        {formatDate(review.createdAt)}
       </span>
 
       <span className="text-xs font-medium text-indigo-600">

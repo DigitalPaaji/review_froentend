@@ -229,7 +229,6 @@ function ReviewContent() {
   const [apiError, setApiError] = useState("");
 
   // User / modal state
-  const [userId, setUserId] = useState(null);
   const [showUserModal, setShowUserModal] = useState(false);
   const [modalStep, setModalStep] = useState("form"); // "form" | "done"
   const [submitting, setSubmitting] = useState(false);
@@ -270,21 +269,8 @@ function ReviewContent() {
 
   /* ---------- Current user ---------- */
 
-  const getUser = useCallback(async () => {
-    try {
-      const response = await axios.get(`${base_url}/user/get`, {
-        withCredentials: true,
-      });
-      const data = response.data;
-      setUserId(data?.success ? data.user?._id || null : null);
-    } catch (error) {
-      setUserId(null);
-    }
-  }, []);
+ 
 
-  useEffect(() => {
-    getUser();
-  }, [getUser]);
 
   /* ---------- Testimonial slider ---------- */
 
@@ -421,12 +407,12 @@ function ReviewContent() {
   /* ---------- Save review to backend (fire-and-forget) ---------- */
 
   const saveReview = useCallback(
-    (rating, text, currentUserId) => {
+    (rating, text) => {
       axios
         .post(`${base_url}/review/add/${uid}`, {
           rating,
           text,
-          userId: currentUserId,
+         
         })
         .catch((error) => console.error("Save review error:", error));
     },
@@ -449,12 +435,12 @@ function ReviewContent() {
     }
 
     // Not logged in -> collect details first (don't open Google yet)
-    if (!userId) {
-      event.preventDefault();
-      setModalStep("form");
-      setShowUserModal(true);
-      return;
-    }
+    // if (!userId) {
+    //   event.preventDefault();
+    //   setModalStep("form");
+    //   setShowUserModal(true);
+    //   return;
+    // }
 
     const copied = copyToClipboard(selectedReview);
     showToast(
@@ -464,7 +450,7 @@ function ReviewContent() {
     );
 
     // Not awaited on purpose, so the link opens immediately
-    saveReview(stars, selectedReview, userId);
+    saveReview(stars, selectedReview);
     // Default <a> behaviour then opens Google in a new tab.
   };
 
@@ -495,7 +481,6 @@ function ReviewContent() {
 
       if (data?.success) {
         // Mark as identified; if API returns the user, store the id
-        setUserId(data.user?._id || data.userId || "created");
         setModalStep("done");
         // Refresh from server to get the real id (cookie is now set)
         getUser();
